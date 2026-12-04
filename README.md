@@ -4,6 +4,8 @@ An app for getting lost, made in 2026 as a remix of my 2009 work *Bhatka Bhatka*
 
 In 2009, *Bhatka Bhatka* was a pair of sandals. GPS, an Arduino and LEDs at the wearer's feet led them away from where they knew, without a screen or a phone. Tenet Technetronics, Bangalore, produced it. It was shown in *Continuum Transfunctioner*, curated by Gitanjali Dang, at exhibit 320, New Delhi. You can see it [in action](https://vimeo.com/8839755), in a [promo](https://vimeo.com/8858606) and in a [rough demo](https://vimeo.com/8548456), and on [prayasabhinav.net/design](https://prayasabhinav.net/design).
 
+Why a phone now: in 2009 Android phones were not commonplace, and now they are. I always wanted this work to travel freely, and now it can.
+
 The 2026 version is a web app for the phone. You point the phone where you want to go. It hides a place about 400 m off that way and leads you to it, and each time you come within 100 m the place slides off to one side, so you keep approaching somewhere that keeps leaving. You can stop at any point and write what is in front of you. At the end, the walk comes back as a line of red arrows on blank paper, in the manner of the Situationists' *The Naked City*, with your notes at the places you wrote them.
 
 Open it on your phone at **[prayasabhinav.github.io/bhatka-bhatka](https://prayasabhinav.github.io/bhatka-bhatka/)**, and add it to your home screen to install it.
