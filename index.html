@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhatka Bhatka</title>
+<meta name="description" content="A 2026 remix of Bhatka Bhatka (2009): an app for getting lost. Drift, and write what you find.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bhatka Bhatka">
+<meta property="og:description" content="A 2026 remix of Bhatka Bhatka (2009): an app for getting lost.">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bhatka Bhatka">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ground="paper">
+
+<main id="home" class="view">
+  <div class="body">
+    <div class="hero">
+      <p class="kicker">A 2026 remix of the 2009 work</p>
+      <h1 class="wordmark"><span>Bhatka</span><span>Bhatka</span></h1>
+      <svg class="wander" viewBox="0 0 320 90" aria-hidden="true">
+        <path pathLength="1" d="M10 58 C 60 18, 92 86, 140 50 S 202 8, 232 44 S 282 82, 302 40"/>
+        <polygon points="0,0 -15,-8 -15,8" transform="translate(302 40) rotate(-63)"/>
+      </svg>
+      <p class="say">This app helps you get lost.</p>
+      <p class="sub">Point where you want to go. The app leads you there, and moves the place as you come near.</p>
+    </div>
+    <div class="scroll">
+      <h2>Earlier drifts</h2>
+      <ul id="drifts" class="drifts"></ul>
+      <p id="no-drifts" class="note">No drifts on this phone yet.</p>
+    </div>
+  </div>
+  <footer class="actions">
+    <button id="begin" class="primary">Begin a drift</button>
+    <button id="to-about" class="plain">About</button>
+  </footer>
+</main>
+
+<main id="name" class="view" hidden>
+  <header class="bar"><span>Bhatka Bhatka</span><span>1 · Name</span></header>
+  <div class="body">
+    <h1>Point where you want to go.</h1>
+    <p>Point the phone towards where you want to go and tap. The app hides a place about 400 m off that way and leads you to it.</p>
+    <dl class="status">
+      <div><dt>Compass</dt><dd id="s-compass">asking</dd></div>
+      <div><dt>Position</dt><dd id="s-position">asking</dd></div>
+    </dl>
+    <canvas id="tape" hidden aria-hidden="true"></canvas>
+    <p id="readout" class="readout" hidden></p>
+    <div id="s-notes" class="scroll note"></div>
+  </div>
+  <footer class="actions">
+    <button id="point" class="primary" hidden>Point and tap</button>
+    <button id="go" class="primary" hidden>Start drifting</button>
+    <button id="use-timer" class="primary" hidden>Turns on a timer</button>
+    <button id="use-die" hidden>Turns from a die</button>
+    <div class="pair">
+      <button id="pass" class="plain" hidden>Pass</button>
+      <button id="name-home" class="plain">Home</button>
+    </div>
+  </footer>
+</main>
+
+<main id="drift" class="view" hidden>
+  <div id="field">
+    <svg id="signal" viewBox="0 0 100 100" role="img" aria-live="polite" aria-label="Go on" data-state="go">
+      <g id="arrow"><path d="M50 92V30"/><polygon points="50,6 78,42 22,42"/></g>
+      <g id="stop"><path d="M34 16V84M66 16V84"/></g>
+    </svg>
+    <p id="say">Go on</p>
+  </div>
+  <div id="brief" hidden>
+    <p class="kicker">How to drift</p>
+    <ol>
+      <li>Hold the phone flat in front of you.</li>
+      <li id="brief-how">Walk where the arrow points. When it swings, turn with it.</li>
+      <li>Two bars: stop where you are and look for a while.</li>
+      <li>When you come within 100 m of the place, it moves to one side.</li>
+    </ol>
+    <button id="brief-go" class="primary">Start walking</button>
+  </div>
+  <nav class="strip">
+    <button id="d-write">Write</button>
+    <button id="d-buzz" hidden>Buzz on</button>
+    <button id="d-end">End</button>
+  </nav>
+</main>
+
+<main id="write" class="view" hidden>
+  <header class="bar"><span>Bhatka Bhatka</span><span>3 · Write</span></header>
+  <div class="body">
+    <h1>Someone who has never been there.</h1>
+    <p class="say">Can your words put it before their eyes?</p>
+    <label for="text" class="note">Six lines. No name. No directions. Nothing that gives it away at once.</label>
+    <textarea id="text" rows="6" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+  </div>
+  <footer class="actions">
+    <button id="pin" class="primary">Pin to this moment</button>
+    <button id="write-back" class="plain">Back to the drift</button>
+  </footer>
+</main>
+
+<main id="back" class="view" hidden>
+  <header class="bar"><span>Bhatka Bhatka</span><span>4 · Bring it back</span></header>
+  <div class="body">
+    <canvas id="map" role="img" aria-label="The drift as a line of red arrows on blank paper, with the notes numbered at their points"></canvas>
+    <p id="map-note" class="note" hidden>No route was recorded, so there is no line to draw. The notes are below.</p>
+    <ol id="notes" class="notes scroll"></ol>
+  </div>
+  <footer class="actions">
+    <div class="pair">
+      <button id="png">Save PNG</button>
+      <button id="json">Save JSON</button>
+    </div>
+    <div class="pair">
+      <button id="del" class="plain">Delete</button>
+      <button id="back-home" class="plain">Home</button>
+    </div>
+  </footer>
+</main>
+
+<main id="about" class="view" hidden>
+  <header class="bar"><span>Bhatka Bhatka</span><span>About</span></header>
+  <div class="body scroll">
+    <p>I made <em>Bhatka Bhatka</em> in 2009 as interactive footwear. This is my 2026 remix of it, as a phone app.</p>
+    <p class="note">Tenet Technetronics, Bangalore, produced it. It was shown in <em>Continuum Transfunctioner</em>, curated by Gitanjali Dang, at exhibit 320, New Delhi. I described it then:</p>
+    <blockquote>Sandals for deliberate disorientation. GPS, Arduino, and LEDs guide wearers toward unfamiliar territory through light patterns at their feet — no screen, no phone, no destination. Inspired by the Situationist concept of <em>dérive</em> (drifting). A technology inversion: GPS designed for disorientation rather than navigation.</blockquote>
+    <blockquote>These shoes help you get lost. If you know where you want to go, they'll make sure you don't get there. Drifting for the age of information glut.</blockquote>
+    <p class="note">The 2009 work: <a href="https://vimeo.com/8839755">in action</a>, <a href="https://vimeo.com/8858606">promo</a>, <a href="https://vimeo.com/8548456">rough demo</a>, and <a href="https://prayasabhinav.net/design">prayasabhinav.net/design</a>.</p>
+    <p><strong>One request leaves this phone:</strong> when you set an area, the app asks OpenStreetMap for its streets, sending the centre and the radius, never where you walk. Drifts and notes are kept on the phone, and you can delete them.</p>
+    <p><strong>How it turns.</strong> It hides a place about 400 m off the way you point and leads you to it, following the streets. When you come within 100 m, the place moves to one side: the side a small model, trained on this phone from your earlier drifts, says you are less likely to turn to.</p>
+    <p class="note">From the course this was made for:</p>
+    <div class="mine">
+      <p><strong>This is my hypothesis.</strong> None of the sources makes this link. Argue with it.</p>
+      <ul>
+        <li><strong>Psychogeography</strong> is what you notice.</li>
+        <li><strong>The dérive</strong> is how you go and get it.</li>
+        <li><strong>Ekphrasis</strong> is how you write it.</li>
+      </ul>
+      <p>The game tests the writing: a stranger finds your place from your words, or does not.</p>
+    </div>
+    <div class="mine">
+      <p><strong>My choice for this course.</strong> We borrow the walk and the attention. We leave the purpose. Our drift has to do only one thing: find a place worth describing.</p>
+    </div>
+    <h2>Streets</h2>
+    <p id="area-now" class="note"></p>
+    <div class="area">
+      <label>Latitude <input id="area-lat" inputmode="decimal"></label>
+      <label>Longitude <input id="area-lon" inputmode="decimal"></label>
+      <label>Radius, km <input id="area-km" inputmode="decimal" value="3"></label>
+    </div>
+    <button id="area-here" class="plain">Use where I am now</button>
+    <button id="area-get">Save and download streets</button>
+    <p class="note">Street data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database Licence.</p>
+    <button id="forget" class="plain">Forget where I have walked</button>
+    <button id="wipe" class="plain">Delete every drift on this phone</button>
+    <p class="note"><a href="https://prayasabhinav.net">Prayas Abhinav · prayasabhinav.net</a></p>
+  </div>
+  <footer class="actions">
+    <button id="about-back" class="primary">Back</button>
+  </footer>
+</main>
+
+<script src="nsmnum.js"></script>
+<script src="streets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

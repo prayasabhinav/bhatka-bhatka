@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Two pieces of a cut map joined by a red arrow">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0745c"/></marker></defs>
+  <rect width="512" height="512" fill="#17233b"/>
+  <g fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linejoin="round">
+    <path d="M110 290L196 270L214 346L146 380L104 340Z"/>
+    <path d="M300 140L394 156L408 226L338 244L292 198Z"/>
+  </g>
+  <path d="M216 300C268 270 250 210 286 204" fill="none" stroke="#f0745c" stroke-width="12" stroke-linecap="round" marker-end="url(#a)"/>
+</svg>
