@@ -6,6 +6,8 @@ In 2009, *Bhatka Bhatka* was a pair of sandals. GPS, an Arduino and LEDs at the 
 
 The 2026 version is a web app for the phone. You point the phone where you want to go. It hides a place about 400 m off that way and leads you to it, and each time you come within 100 m the place slides off to one side, so you keep approaching somewhere that keeps leaving. You can stop at any point and write what is in front of you. At the end, the walk comes back as a line of red arrows on blank paper, in the manner of the Situationists' *The Naked City*, with your notes at the places you wrote them.
 
+Open it on your phone at **[prayasabhinav.github.io/bhatka-bhatka](https://prayasabhinav.github.io/bhatka-bhatka/)**, and add it to your home screen to install it.
+
 ![The home screen](docs/home.png) ![The arrow while drifting](docs/drift.png) ![A walk brought back](docs/back.png)
 
 ## How it decides
